@@ -1,0 +1,101 @@
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-01-13T03:39:29.634+03:00  INFO 26352 --- [eureka-server] [           main] c.n.eureka.EurekaServerApplication       : Starting EurekaServerApplication using Java 21.0.7 with PID 26352 (C:\Users\inci\Desktop\NorthStars_EventPlanner\eureka-server\target\eureka-server-0.1.0-SNAPSHOT.jar started by inci in C:\Users\inci\Desktop\NorthStars_EventPlanner)
+2026-01-13T03:39:29.637+03:00  INFO 26352 --- [eureka-server] [           main] c.n.eureka.EurekaServerApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-01-13T03:39:30.729+03:00  INFO 26352 --- [eureka-server] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=d15412a2-dedd-38bc-86c9-0f5a35ebb0de
+2026-01-13T03:39:30.771+03:00  WARN 26352 --- [eureka-server] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-01-13T03:39:30.773+03:00  WARN 26352 --- [eureka-server] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-01-13T03:39:30.992+03:00  INFO 26352 --- [eureka-server] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8761 (http)
+2026-01-13T03:39:31.003+03:00  INFO 26352 --- [eureka-server] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-13T03:39:31.003+03:00  INFO 26352 --- [eureka-server] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-01-13T03:39:31.025+03:00  INFO 26352 --- [eureka-server] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-13T03:39:31.026+03:00  INFO 26352 --- [eureka-server] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1335 ms
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-01-13T03:39:32.008+03:00  INFO 26352 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
+2026-01-13T03:39:32.010+03:00  INFO 26352 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
+2026-01-13T03:39:32.178+03:00  INFO 26352 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
+2026-01-13T03:39:32.178+03:00  INFO 26352 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
+2026-01-13T03:39:32.786+03:00  WARN 26352 --- [eureka-server] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-01-13T03:39:32.800+03:00  INFO 26352 --- [eureka-server] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-01-13T03:39:32.813+03:00  INFO 26352 --- [eureka-server] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-01-13T03:39:32.813+03:00  INFO 26352 --- [eureka-server] [           main] com.netflix.discovery.DiscoveryClient    : Client configured to neither register nor query for data.
+2026-01-13T03:39:32.814+03:00  INFO 26352 --- [eureka-server] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1768264772813 with initial instances count: 0
+2026-01-13T03:39:32.838+03:00  INFO 26352 --- [eureka-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initializing ...
+2026-01-13T03:39:32.839+03:00  INFO 26352 --- [eureka-server] [           main] c.n.eureka.cluster.PeerEurekaNodes       : Adding new peer nodes [http://localhost:8761/eureka/]
+2026-01-13T03:39:32.940+03:00  INFO 26352 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
+2026-01-13T03:39:32.941+03:00  INFO 26352 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
+2026-01-13T03:39:32.941+03:00  INFO 26352 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
+2026-01-13T03:39:32.941+03:00  INFO 26352 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
+2026-01-13T03:39:32.978+03:00  INFO 26352 --- [eureka-server] [           main] c.n.eureka.cluster.PeerEurekaNodes       : Replica node URL:  http://localhost:8761/eureka/
+2026-01-13T03:39:32.985+03:00  INFO 26352 --- [eureka-server] [           main] c.n.e.registry.AbstractInstanceRegistry  : Finished initializing remote region registries. All known remote regions: []
+2026-01-13T03:39:32.985+03:00  INFO 26352 --- [eureka-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initialized
+2026-01-13T03:39:32.994+03:00  INFO 26352 --- [eureka-server] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-01-13T03:39:33.066+03:00  INFO 26352 --- [eureka-server] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application EUREKA-SERVER with eureka with status UP
+2026-01-13T03:39:33.087+03:00  INFO 26352 --- [eureka-server] [       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap   : isAws returned false
+2026-01-13T03:39:33.088+03:00  INFO 26352 --- [eureka-server] [       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap   : Initialized server context
+2026-01-13T03:39:33.088+03:00  INFO 26352 --- [eureka-server] [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Got 1 instances from neighboring DS node
+2026-01-13T03:39:33.088+03:00  INFO 26352 --- [eureka-server] [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Renew threshold is: 1
+2026-01-13T03:39:33.089+03:00  INFO 26352 --- [eureka-server] [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Changing status to UP
+2026-01-13T03:39:33.091+03:00  INFO 26352 --- [eureka-server] [       Thread-9] e.s.EurekaServerInitializerConfiguration : Started Eureka Server
+2026-01-13T03:39:33.105+03:00  INFO 26352 --- [eureka-server] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8761 (http) with context path '/'
+2026-01-13T03:39:33.106+03:00  INFO 26352 --- [eureka-server] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8761
+2026-01-13T03:39:33.131+03:00  INFO 26352 --- [eureka-server] [           main] c.n.eureka.EurekaServerApplication       : Started EurekaServerApplication in 3.886 seconds (process running for 4.509)
+2026-01-13T03:40:07.787+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-13T03:40:07.787+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-13T03:40:07.787+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-01-13T03:40:07.982+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-2] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 with status UP (replication=false)
+2026-01-13T03:40:08.588+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-3] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 with status UP (replication=true)
+2026-01-13T03:40:28.425+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-5] c.n.e.registry.AbstractInstanceRegistry  : Registered instance USER-SERVICE/LAPTOP-BMTRBBI4.mshome.net:user-service:9090 with status UP (replication=false)
+2026-01-13T03:40:28.957+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Registered instance USER-SERVICE/LAPTOP-BMTRBBI4.mshome.net:user-service:9090 with status UP (replication=true)
+2026-01-13T03:40:32.244+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-8] c.n.e.registry.AbstractInstanceRegistry  : Registered instance EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 with status UP (replication=false)
+2026-01-13T03:40:32.758+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-9] c.n.e.registry.AbstractInstanceRegistry  : Registered instance EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 with status UP (replication=true)
+2026-01-13T03:40:33.091+03:00  INFO 26352 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-01-13T03:40:39.804+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Registered instance BOOKING-SERVICE/LAPTOP-BMTRBBI4.mshome.net:booking-service:0 with status UP (replication=false)
+2026-01-13T03:40:40.312+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-5] c.n.e.registry.AbstractInstanceRegistry  : Registered instance BOOKING-SERVICE/LAPTOP-BMTRBBI4.mshome.net:booking-service:0 with status UP (replication=true)
+2026-01-13T03:41:33.092+03:00  INFO 26352 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
+2026-01-13T03:42:33.100+03:00  INFO 26352 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 7ms
+2026-01-13T03:43:33.112+03:00  INFO 26352 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 12ms
+2026-01-13T03:43:47.483+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Registered instance EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 with status DOWN (replication=false)
+2026-01-13T03:43:47.490+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-3] c.n.e.registry.AbstractInstanceRegistry  : Registered instance EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 with status DOWN (replication=false)
+2026-01-13T03:43:47.497+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-9] c.n.e.registry.AbstractInstanceRegistry  : Cancelled instance EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 (replication=false)
+2026-01-13T03:43:47.852+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-8] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 with status UP (replication=false)
+2026-01-13T03:43:48.018+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Registered instance EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 with status DOWN (replication=true)
+2026-01-13T03:43:48.018+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Cancelled instance EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 (replication=true)
+2026-01-13T03:43:48.018+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 with status UP (replication=true)
+2026-01-13T03:43:49.574+03:00  INFO 26352 --- [eureka-server] [io-8761-exec-10] c.n.e.registry.AbstractInstanceRegistry  : Registered instance USER-SERVICE/LAPTOP-BMTRBBI4.mshome.net:user-service:9090 with status DOWN (replication=false)
+2026-01-13T03:43:49.582+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Registered instance USER-SERVICE/LAPTOP-BMTRBBI4.mshome.net:user-service:9090 with status DOWN (replication=false)
+2026-01-13T03:43:49.590+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-3] c.n.e.registry.AbstractInstanceRegistry  : Cancelled instance USER-SERVICE/LAPTOP-BMTRBBI4.mshome.net:user-service:9090 (replication=false)
+2026-01-13T03:43:50.107+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-1] c.n.e.registry.AbstractInstanceRegistry  : Registered instance USER-SERVICE/LAPTOP-BMTRBBI4.mshome.net:user-service:9090 with status DOWN (replication=true)
+2026-01-13T03:43:50.107+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-1] c.n.e.registry.AbstractInstanceRegistry  : Cancelled instance USER-SERVICE/LAPTOP-BMTRBBI4.mshome.net:user-service:9090 (replication=true)
+2026-01-13T03:43:50.141+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-7] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 with status DOWN (replication=false)
+2026-01-13T03:43:50.141+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-8] c.n.e.registry.AbstractInstanceRegistry  : Cancelled instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 (replication=false)
+2026-01-13T03:43:50.649+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 with status DOWN (replication=true)
+2026-01-13T03:43:50.649+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Cancelled instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 (replication=true)
+2026-01-13T03:43:50.718+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-3] c.n.e.registry.AbstractInstanceRegistry  : Registered instance BOOKING-SERVICE/LAPTOP-BMTRBBI4.mshome.net:booking-service:0 with status UP (replication=false)
+2026-01-13T03:43:51.222+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-2] c.n.e.registry.AbstractInstanceRegistry  : Registered instance BOOKING-SERVICE/LAPTOP-BMTRBBI4.mshome.net:booking-service:0 with status UP (replication=true)
+2026-01-13T03:43:58.577+03:00  WARN 26352 --- [eureka-server] [nio-8761-exec-9] c.n.e.registry.AbstractInstanceRegistry  : DS: Registry: lease doesn't exist, registering resource: USER-SERVICE - LAPTOP-BMTRBBI4.mshome.net:user-service:9090
+2026-01-13T03:43:58.577+03:00  WARN 26352 --- [eureka-server] [nio-8761-exec-9] c.n.eureka.resources.InstanceResource    : Not Found (Renew): USER-SERVICE - LAPTOP-BMTRBBI4.mshome.net:user-service:9090
+2026-01-13T03:43:58.623+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-7] c.n.e.registry.AbstractInstanceRegistry  : Registered instance USER-SERVICE/LAPTOP-BMTRBBI4.mshome.net:user-service:9090 with status UP (replication=false)
+2026-01-13T03:43:59.156+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-8] c.n.e.registry.AbstractInstanceRegistry  : Registered instance USER-SERVICE/LAPTOP-BMTRBBI4.mshome.net:user-service:9090 with status UP (replication=true)
+2026-01-13T03:44:02.403+03:00  WARN 26352 --- [eureka-server] [nio-8761-exec-5] c.n.e.registry.AbstractInstanceRegistry  : DS: Registry: lease doesn't exist, registering resource: EVENT-CATALOG-SERVICE - LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082
+2026-01-13T03:44:02.403+03:00  WARN 26352 --- [eureka-server] [nio-8761-exec-5] c.n.eureka.resources.InstanceResource    : Not Found (Renew): EVENT-CATALOG-SERVICE - LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082
+2026-01-13T03:44:02.410+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Registered instance EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 with status UP (replication=false)
+2026-01-13T03:44:02.938+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Registered instance EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 with status UP (replication=true)
+2026-01-13T03:44:08.100+03:00  WARN 26352 --- [eureka-server] [nio-8761-exec-2] c.n.e.registry.AbstractInstanceRegistry  : DS: Registry: lease doesn't exist, registering resource: API-GATEWAY - LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080
+2026-01-13T03:44:08.100+03:00  WARN 26352 --- [eureka-server] [nio-8761-exec-2] c.n.eureka.resources.InstanceResource    : Not Found (Renew): API-GATEWAY - LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080
+2026-01-13T03:44:08.103+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-1] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 with status UP (replication=false)
+2026-01-13T03:44:08.626+03:00  INFO 26352 --- [eureka-server] [nio-8761-exec-9] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/LAPTOP-BMTRBBI4.mshome.net:api-gateway:8080 with status UP (replication=true)
+2026-01-13T03:44:33.114+03:00  INFO 26352 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
+2026-01-13T03:45:33.125+03:00  INFO 26352 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 11ms
+2026-01-13T03:46:33.126+03:00  INFO 26352 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-01-13T04:24:58.733+03:00  INFO 26352 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 2245606ms
+2026-01-13T04:25:58.741+03:00  INFO 26352 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 8ms

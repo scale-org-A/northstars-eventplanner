@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: northstars-user-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/user-service/Dockerfile
+    dockerContext: ./services/user-service
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: EUREKA_CLIENT_ENABLED
+        value: "false"
+    healthCheckPath: /users/ping

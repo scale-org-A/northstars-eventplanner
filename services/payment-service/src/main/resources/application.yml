@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:paymentdb}
+    username: ${DB_USER:northstars_user}
+    password: ${DB_PASSWORD:N2jZSh8fsT1q0rXXRBMAQlzFKnS7IycW}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 5000
+            readTimeout: 5000
+          booking-service:
+            url: ${BOOKING_SERVICE_URL:}
+
+server:
+  port: ${PORT:0}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+
+# Payment service specific configurations
+payment:
+  provider:
+    type: stub
+    callback-retry-max-attempts: 3
+    callback-retry-delay-ms: 1000
+  webhook:
+    base-url: ${WEBHOOK_BASE_URL:http://localhost:8080}
+  default-currency: TRY
+
+logging:
+  level:
+    com.northstars.payment: DEBUG
+    org.springframework.cloud.openfeign: DEBUG
+
+# Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  health:
+    db:
+      enabled: true
+    diskspace:
+      enabled: true
+  info:
+    env:
+      enabled: true
+
+# Application info for actuator
+info:
+  app:
+    name: Payment Service
+    description: Payment processing service for NorthStars Event Planner
+    version: 0.1.0-SNAPSHOT

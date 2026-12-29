@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: northstars-user
+    env: java
+    plan: free
+    buildCommand: ./mvnw -pl services/user-service -am clean package -DskipTests
+    startCommand: java -jar services/user-service/target/*.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      # Render Postgres will provide DATABASE_URL automatically if you add a database
+      - key: SPRING_DATASOURCE_URL
+        value: ${DATABASE_URL}?currentSchema=userdb
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        fromService:
+          name: northstars-eureka
+          type: web
+          property: url

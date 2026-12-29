@@ -1,0 +1,73 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-01-13T03:40:34.563+03:00  INFO 27908 --- [booking-service] [           main] c.n.booking.BookingServiceApplication    : Starting BookingServiceApplication using Java 21.0.7 with PID 27908 (C:\Users\inci\Desktop\NorthStars_EventPlanner\services\booking-service\target\booking-service-0.1.0-SNAPSHOT.jar started by inci in C:\Users\inci\Desktop\NorthStars_EventPlanner)
+2026-01-13T03:40:34.565+03:00 DEBUG 27908 --- [booking-service] [           main] c.n.booking.BookingServiceApplication    : Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-01-13T03:40:34.566+03:00  INFO 27908 --- [booking-service] [           main] c.n.booking.BookingServiceApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-01-13T03:40:35.178+03:00 DEBUG 27908 --- [booking-service] [           main] o.s.c.openfeign.FeignClientsRegistrar$1  : Identified candidate component class: URL [jar:nested:/C:/Users/inci/Desktop/NorthStars_EventPlanner/services/booking-service/target/booking-service-0.1.0-SNAPSHOT.jar/!BOOT-INF/classes/!/com/northstars/booking/client/EventCatalogServiceClient.class]
+2026-01-13T03:40:35.179+03:00 DEBUG 27908 --- [booking-service] [           main] o.s.c.openfeign.FeignClientsRegistrar$1  : Identified candidate component class: URL [jar:nested:/C:/Users/inci/Desktop/NorthStars_EventPlanner/services/booking-service/target/booking-service-0.1.0-SNAPSHOT.jar/!BOOT-INF/classes/!/com/northstars/booking/client/PaymentServiceClient.class]
+2026-01-13T03:40:35.332+03:00  INFO 27908 --- [booking-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-13T03:40:35.333+03:00  INFO 27908 --- [booking-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-13T03:40:35.421+03:00  INFO 27908 --- [booking-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 81 ms. Found 1 JPA repository interface.
+2026-01-13T03:40:35.434+03:00  INFO 27908 --- [booking-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-13T03:40:35.435+03:00  INFO 27908 --- [booking-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-01-13T03:40:35.443+03:00  INFO 27908 --- [booking-service] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.northstars.booking.repository.BookingRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-13T03:40:35.443+03:00  INFO 27908 --- [booking-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 0 Redis repository interfaces.
+2026-01-13T03:40:35.644+03:00  INFO 27908 --- [booking-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4eb5afbd-15a2-3332-b2f3-54ddc970ae40
+2026-01-13T03:40:35.789+03:00  WARN 27908 --- [booking-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-01-13T03:40:35.791+03:00  WARN 27908 --- [booking-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-01-13T03:40:36.149+03:00  INFO 27908 --- [booking-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-01-13T03:40:36.163+03:00  INFO 27908 --- [booking-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-13T03:40:36.163+03:00  INFO 27908 --- [booking-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-01-13T03:40:36.189+03:00  INFO 27908 --- [booking-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-13T03:40:36.191+03:00  INFO 27908 --- [booking-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1561 ms
+2026-01-13T03:40:36.449+03:00  INFO 27908 --- [booking-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-13T03:40:36.512+03:00  INFO 27908 --- [booking-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-01-13T03:40:36.585+03:00  INFO 27908 --- [booking-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-01-13T03:40:36.981+03:00  INFO 27908 --- [booking-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-13T03:40:37.003+03:00  INFO 27908 --- [booking-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-13T03:40:37.160+03:00  INFO 27908 --- [booking-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1b485c8b
+2026-01-13T03:40:37.161+03:00  INFO 27908 --- [booking-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-13T03:40:37.185+03:00  WARN 27908 --- [booking-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-13T03:40:37.722+03:00  INFO 27908 --- [booking-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-13T03:40:37.753+03:00  INFO 27908 --- [booking-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-13T03:40:37.980+03:00 DEBUG 27908 --- [booking-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : Creating a FeignClientFactoryBean.
+2026-01-13T03:40:38.099+03:00  WARN 27908 --- [booking-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-13T03:40:38.205+03:00  INFO 27908 --- [booking-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'event-catalog-service' URL not provided. Will try picking an instance via load-balancing.
+2026-01-13T03:40:38.236+03:00 DEBUG 27908 --- [booking-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : Creating a FeignClientFactoryBean.
+2026-01-13T03:40:38.246+03:00  INFO 27908 --- [booking-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'payment-service' URL not provided. Will try picking an instance via load-balancing.
+2026-01-13T03:40:39.291+03:00  INFO 27908 --- [booking-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-01-13T03:40:39.322+03:00  WARN 27908 --- [booking-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-01-13T03:40:39.352+03:00  INFO 27908 --- [booking-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 59572 (http) with context path '/'
+2026-01-13T03:40:39.353+03:00  INFO 27908 --- [booking-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 59572
+2026-01-13T03:40:39.356+03:00  INFO 27908 --- [booking-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-01-13T03:40:39.385+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-01-13T03:40:39.389+03:00  INFO 27908 --- [booking-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-01-13T03:40:39.397+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-01-13T03:40:39.397+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-01-13T03:40:39.397+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-01-13T03:40:39.397+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-01-13T03:40:39.397+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-01-13T03:40:39.397+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-01-13T03:40:39.397+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-01-13T03:40:39.752+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-01-13T03:40:39.753+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-01-13T03:40:39.755+03:00  INFO 27908 --- [booking-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-01-13T03:40:39.755+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1768264839755 with initial instances count: 2
+2026-01-13T03:40:39.760+03:00  INFO 27908 --- [booking-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application BOOKING-SERVICE with eureka with status UP
+2026-01-13T03:40:39.761+03:00  INFO 27908 --- [booking-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1768264839761, current=UP, previous=STARTING]
+2026-01-13T03:40:39.762+03:00  INFO 27908 --- [booking-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_BOOKING-SERVICE/LAPTOP-BMTRBBI4.mshome.net:booking-service:0: registering service...
+2026-01-13T03:40:39.781+03:00  INFO 27908 --- [booking-service] [           main] c.n.booking.BookingServiceApplication    : Started BookingServiceApplication in 5.61 seconds (process running for 6.06)
+2026-01-13T03:40:39.805+03:00  INFO 27908 --- [booking-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_BOOKING-SERVICE/LAPTOP-BMTRBBI4.mshome.net:booking-service:0 - registration status: 204
+2026-01-13T03:41:46.091+03:00  INFO 27908 --- [booking-service] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-13T03:41:46.091+03:00  INFO 27908 --- [booking-service] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-13T03:41:46.092+03:00  INFO 27908 --- [booking-service] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-01-13T03:45:39.402+03:00  INFO 27908 --- [booking-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-01-13T04:24:02.991+03:00  WARN 27908 --- [booking-service] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=37m55s615ms937µs300ns).

@@ -1,0 +1,71 @@
+# ============================================================
+# Eureka Server Configuration
+# Service Discovery Server - All microservices register here
+# ============================================================
+
+server:
+  port: ${PORT:8761}
+  address: ${SERVER_ADDRESS:0.0.0.0}
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  instance:
+    hostname: ${EUREKA_HOSTNAME:localhost}
+    prefer-ip-address: false
+
+  client:
+    # Eureka server should not register itself with other Eureka instances
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+
+  server:
+    # Self-preservation mode threshold
+    # If less than this % of apps send heartbeats, server enters self-preservation
+    renewal-percent-threshold: ${RENEWAL_THRESHOLD:0.85}
+
+    # How often to check for service renewals
+    eviction-interval-timer-in-ms: 5000
+
+    # Enable self-preservation mode (prevents mass evictions during network issues)
+    enable-self-preservation: ${SELF_PRESERVATION:true}
+
+    # Response cache settings
+    response-cache-update-interval-ms: 30000
+    use-read-only-response-cache: true
+
+    # Peer awareness settings (for clustered Eureka)
+    peer-eureka-nodes-update-interval-ms: 600000
+    peer-eureka-status-refresh-time-interval-ms: 30000
+
+# Management and Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+    root: INFO
+
+# Application Info
+info:
+  app:
+    name: Eureka Server
+    description: Service Discovery Server for NorthStars Event Planner
+    version: 0.1.0-SNAPSHOT

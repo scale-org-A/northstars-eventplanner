@@ -1,0 +1,119 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-01-13T03:40:29.454+03:00  INFO 26572 --- [event-catalog-service] [           main] c.n.e.EventCatalogServiceApplication     : Starting EventCatalogServiceApplication using Java 21.0.7 with PID 26572 (C:\Users\inci\Desktop\NorthStars_EventPlanner\services\event-catalog-service\target\event-catalog-service-0.1.0-SNAPSHOT.jar started by inci in C:\Users\inci\Desktop\NorthStars_EventPlanner)
+2026-01-13T03:40:29.458+03:00  INFO 26572 --- [event-catalog-service] [           main] c.n.e.EventCatalogServiceApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-01-13T03:40:30.105+03:00  INFO 26572 --- [event-catalog-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-01-13T03:40:30.219+03:00  INFO 26572 --- [event-catalog-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 110 ms. Found 1 MongoDB repository interface.
+2026-01-13T03:40:30.377+03:00  INFO 26572 --- [event-catalog-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4c132e5f-5f7e-385b-b205-1468d9a678dd
+2026-01-13T03:40:30.413+03:00  WARN 26572 --- [event-catalog-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-01-13T03:40:30.413+03:00  WARN 26572 --- [event-catalog-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-01-13T03:40:30.595+03:00  INFO 26572 --- [event-catalog-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+2026-01-13T03:40:30.605+03:00  INFO 26572 --- [event-catalog-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-13T03:40:30.605+03:00  INFO 26572 --- [event-catalog-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-01-13T03:40:30.626+03:00  INFO 26572 --- [event-catalog-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-13T03:40:30.626+03:00  INFO 26572 --- [event-catalog-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1126 ms
+2026-01-13T03:40:30.759+03:00  INFO 26572 --- [event-catalog-service] [           main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "5.0.1"}, "os": {"type": "Windows", "name": "Windows 11", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Oracle Corporation/21.0.7+8-LTS-245"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@7015ebef, com.mongodb.Jep395RecordCodecProvider@44592c39, com.mongodb.KotlinCodecProvider@2a87ba34]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+2026-01-13T03:40:30.790+03:00  INFO 26572 --- [event-catalog-service] [localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=21, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=31001700}
+2026-01-13T03:40:31.121+03:00 DEBUG 26572 --- [event-catalog-service] [           main] .m.c.i.MongoPersistentEntityIndexCreator : Analyzing class class com.northstars.eventcatalog.domain.Event for index information
+2026-01-13T03:40:31.666+03:00  INFO 26572 --- [event-catalog-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-01-13T03:40:31.697+03:00  WARN 26572 --- [event-catalog-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-01-13T03:40:31.718+03:00  INFO 26572 --- [event-catalog-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-01-13T03:40:31.762+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-01-13T03:40:31.771+03:00  INFO 26572 --- [event-catalog-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-01-13T03:40:31.785+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-01-13T03:40:31.785+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-01-13T03:40:31.785+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-01-13T03:40:31.785+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-01-13T03:40:31.785+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-01-13T03:40:31.785+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-01-13T03:40:31.785+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-01-13T03:40:32.207+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-01-13T03:40:32.208+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-01-13T03:40:32.211+03:00  INFO 26572 --- [event-catalog-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-01-13T03:40:32.212+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1768264832211 with initial instances count: 2
+2026-01-13T03:40:32.215+03:00  INFO 26572 --- [event-catalog-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application EVENT-CATALOG-SERVICE with eureka with status UP
+2026-01-13T03:40:32.216+03:00  INFO 26572 --- [event-catalog-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1768264832216, current=UP, previous=STARTING]
+2026-01-13T03:40:32.217+03:00  INFO 26572 --- [event-catalog-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082: registering service...
+2026-01-13T03:40:32.229+03:00  INFO 26572 --- [event-catalog-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+2026-01-13T03:40:32.229+03:00  INFO 26572 --- [event-catalog-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8082
+2026-01-13T03:40:32.245+03:00  INFO 26572 --- [event-catalog-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 - registration status: 204
+2026-01-13T03:40:32.250+03:00  INFO 26572 --- [event-catalog-service] [           main] c.n.e.EventCatalogServiceApplication     : Started EventCatalogServiceApplication in 3.191 seconds (process running for 3.578)
+2026-01-13T03:43:00.337+03:00  INFO 26572 --- [event-catalog-service] [localhost:27017] org.mongodb.driver.cluster               : Exception in monitor thread while connecting to server localhost:27017
+
+com.mongodb.MongoNodeIsRecoveringException: Command failed with error 11600 (InterruptedAtShutdown): 'interrupted at shutdown' on server localhost:27017. The full response is {"ok": 0.0, "errmsg": "interrupted at shutdown", "code": 11600, "codeName": "InterruptedAtShutdown"}
+	at com.mongodb.internal.connection.ProtocolHelper.createSpecialException(ProtocolHelper.java:251) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.ProtocolHelper.getCommandFailureException(ProtocolHelper.java:201) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.InternalStreamConnection.receiveCommandMessageResponse(InternalStreamConnection.java:431) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.InternalStreamConnection.receive(InternalStreamConnection.java:381) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitorRunnable.lookupServerDescription(DefaultServerMonitor.java:221) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitorRunnable.run(DefaultServerMonitor.java:153) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-01-13T03:43:10.352+03:00  INFO 26572 --- [event-catalog-service] [localhost:27017] org.mongodb.driver.cluster               : Exception in monitor thread while connecting to server localhost:27017
+
+com.mongodb.MongoSocketOpenException: Exception opening socket
+	at com.mongodb.internal.connection.SocketStream.lambda$open$0(SocketStream.java:86) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403) ~[na:na]
+	at com.mongodb.internal.connection.SocketStream.open(SocketStream.java:86) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.InternalStreamConnection.open(InternalStreamConnection.java:201) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitorRunnable.lookupServerDescription(DefaultServerMonitor.java:193) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitorRunnable.run(DefaultServerMonitor.java:153) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
+	at com.mongodb.internal.connection.SocketStreamHelper.initialize(SocketStreamHelper.java:76) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.SocketStream.initializeSocket(SocketStream.java:105) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.SocketStream.open(SocketStream.java:80) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	... 4 common frames omitted
+
+2026-01-13T03:43:40.378+03:00  INFO 26572 --- [event-catalog-service] [localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=21, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=2713700}
+2026-01-13T03:44:02.406+03:00  INFO 26572 --- [event-catalog-service] [beatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 - Re-registering apps/EVENT-CATALOG-SERVICE
+2026-01-13T03:44:02.408+03:00  INFO 26572 --- [event-catalog-service] [beatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082: registering service...
+2026-01-13T03:44:02.410+03:00  INFO 26572 --- [event-catalog-service] [beatExecutor-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_EVENT-CATALOG-SERVICE/LAPTOP-BMTRBBI4.mshome.net:event-catalog-service:8082 - registration status: 204
+2026-01-13T03:45:31.791+03:00  INFO 26572 --- [event-catalog-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-01-13T03:46:14.999+03:00  INFO 26572 --- [event-catalog-service] [localhost:27017] org.mongodb.driver.cluster               : Exception in monitor thread while connecting to server localhost:27017
+
+com.mongodb.MongoNodeIsRecoveringException: Command failed with error 11600 (InterruptedAtShutdown): 'interrupted at shutdown' on server localhost:27017. The full response is {"ok": 0.0, "errmsg": "interrupted at shutdown", "code": 11600, "codeName": "InterruptedAtShutdown"}
+	at com.mongodb.internal.connection.ProtocolHelper.createSpecialException(ProtocolHelper.java:251) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.ProtocolHelper.getCommandFailureException(ProtocolHelper.java:201) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.InternalStreamConnection.receiveCommandMessageResponse(InternalStreamConnection.java:431) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.InternalStreamConnection.receive(InternalStreamConnection.java:381) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitorRunnable.lookupServerDescription(DefaultServerMonitor.java:221) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitorRunnable.run(DefaultServerMonitor.java:153) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-01-13T03:46:25.008+03:00  INFO 26572 --- [event-catalog-service] [localhost:27017] org.mongodb.driver.cluster               : Exception in monitor thread while connecting to server localhost:27017
+
+com.mongodb.MongoSocketOpenException: Exception opening socket
+	at com.mongodb.internal.connection.SocketStream.lambda$open$0(SocketStream.java:86) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403) ~[na:na]
+	at com.mongodb.internal.connection.SocketStream.open(SocketStream.java:86) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.InternalStreamConnection.open(InternalStreamConnection.java:201) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitorRunnable.lookupServerDescription(DefaultServerMonitor.java:193) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.DefaultServerMonitor$ServerMonitorRunnable.run(DefaultServerMonitor.java:153) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
+	at com.mongodb.internal.connection.SocketStreamHelper.initialize(SocketStreamHelper.java:76) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.SocketStream.initializeSocket(SocketStream.java:105) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	at com.mongodb.internal.connection.SocketStream.open(SocketStream.java:80) ~[mongodb-driver-core-5.0.1.jar!/:na]
+	... 4 common frames omitted
+

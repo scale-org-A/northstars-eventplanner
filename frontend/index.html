@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NorthStars Event Planner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">&#9733;</span>
+            <span class="brand-text">NorthStars</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="events">Events</a>
+            <a href="#" class="nav-link" data-page="my-bookings">My Bookings</a>
+            <a href="#" class="nav-link" data-page="profile" id="nav-profile">Profile</a>
+            <a href="#" class="nav-link" data-page="admin" id="nav-admin" style="display: none;">Admin</a>
+        </div>
+        <div class="nav-auth" id="nav-auth">
+            <!-- Will be populated by JS -->
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Auth Modal -->
+        <div class="modal" id="auth-modal">
+            <div class="modal-content">
+                <button class="modal-close" id="close-auth-modal">&times;</button>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form class="auth-form active" id="login-form">
+                    <h2>Welcome Back</h2>
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" required placeholder="Enter your username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    <div class="form-message" id="login-message"></div>
+                </form>
+
+                <!-- Register Form -->
+                <form class="auth-form" id="register-form">
+                    <h2>Create Account</h2>
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" required placeholder="Choose a username">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required placeholder="Create a password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Register</button>
+                    <div class="form-message" id="register-message"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Event Detail Modal -->
+        <div class="modal" id="event-modal">
+            <div class="modal-content modal-large">
+                <button class="modal-close" id="close-event-modal">&times;</button>
+                <div id="event-detail-content">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div class="modal" id="payment-modal">
+            <div class="modal-content">
+                <button class="modal-close" id="close-payment-modal">&times;</button>
+                <div id="payment-content">
+                    <h2>Complete Payment</h2>
+                    <div class="payment-details" id="payment-details">
+                        <!-- Will be populated by JS -->
+                    </div>
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label>Card Number (Demo)</label>
+                            <input type="text" value="4242 4242 4242 4242" readonly class="input-readonly">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry</label>
+                                <input type="text" value="12/25" readonly class="input-readonly">
+                            </div>
+                            <div class="form-group">
+                                <label>CVC</label>
+                                <input type="text" value="123" readonly class="input-readonly">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Pay Now</button>
+                    </form>
+                    <div class="form-message" id="payment-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Page -->
+        <section class="page active" id="events-page">
+            <div class="page-header">
+                <h1>Discover Events</h1>
+                <p>Find and book amazing events near you</p>
+            </div>
+
+            <div class="filters">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search events...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="meetup">Meetup</button>
+                    <button class="filter-btn" data-category="workshop">Workshop</button>
+                    <button class="filter-btn" data-category="conference">Conference</button>
+                    <button class="filter-btn" data-category="concert">Concert</button>
+                </div>
+            </div>
+
+            <div class="events-grid" id="events-grid">
+                <!-- Events will be loaded here -->
+                <div class="loading">Loading events...</div>
+            </div>
+        </section>
+
+        <!-- My Bookings Page -->
+        <section class="page" id="my-bookings-page">
+            <div class="page-header">
+                <h1>My Bookings</h1>
+                <p>Manage your event bookings</p>
+            </div>
+
+            <div class="bookings-container" id="bookings-container">
+                <!-- Bookings will be loaded here -->
+                <div class="loading">Loading bookings...</div>
+            </div>
+        </section>
+
+        <!-- Create Event Page (for organizers) -->
+        <section class="page" id="create-event-page">
+            <div class="page-header">
+                <h1>Create New Event</h1>
+                <p>Share your event with the community</p>
+            </div>
+
+            <form class="create-event-form" id="create-event-form">
+                <div class="form-group">
+                    <label for="event-title">Event Title</label>
+                    <input type="text" id="event-title" required placeholder="Enter event title">
+                </div>
+                <div class="form-group">
+                    <label for="event-description">Description</label>
+                    <textarea id="event-description" rows="4" placeholder="Describe your event"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="event-category">Category</label>
+                        <select id="event-category" required>
+                            <option value="meetup">Meetup</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="conference">Conference</option>
+                            <option value="concert">Concert</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-capacity">Capacity</label>
+                        <input type="number" id="event-capacity" required min="1" placeholder="Max attendees">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="event-date">Date & Time</label>
+                        <input type="datetime-local" id="event-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-price">Price (TRY)</label>
+                        <input type="number" id="event-price" required min="0" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="event-location">Location</label>
+                    <input type="text" id="event-location" required placeholder="Event venue">
+                </div>
+                <button type="submit" class="btn btn-primary">Create Event</button>
+                <div class="form-message" id="create-event-message"></div>
+            </form>
+        </section>
+
+        <!-- Profile Page -->
+        <section class="page" id="profile-page">
+            <div class="page-header">
+                <h1>My Profile</h1>
+                <p>Manage your account settings</p>
+            </div>
+
+            <div class="profile-container">
+                <form class="profile-form" id="profile-form">
+                    <div class="form-group">
+                        <label for="profile-username">Username</label>
+                        <input type="text" id="profile-username" readonly class="input-readonly">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-email">Email</label>
+                        <input type="email" id="profile-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" placeholder="Enter current password to change">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" placeholder="Enter new password (min 8 characters)">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                    <div class="form-message" id="profile-message"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Page -->
+        <section class="page" id="admin-page">
+            <div class="page-header">
+                <h1>Admin Dashboard</h1>
+                <p>Platform statistics and management</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h3>Total Users</h3>
+                    <p class="stat-value" id="stat-users">-</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎉</div>
+                    <h3>Total Events</h3>
+                    <p class="stat-value" id="stat-events">-</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <h3>Total Bookings</h3>
+                    <p class="stat-value" id="stat-bookings">-</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <h3>Confirmed Bookings</h3>
+                    <p class="stat-value" id="stat-confirmed">-</p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2>All Users</h2>
+                <div class="table-container">
+                    <table class="admin-table" id="admin-users-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Roles</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-tbody">
+                            <tr><td colspan="4" class="loading">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 NorthStars Event Planner - COMP301 Software Architecture Project</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

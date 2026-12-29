@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://dpg-d5it74adbo4c73ed1jc0-a.frankfurt-postgres.render.com:5432/northstars
+    username: northstars_user
+    password: N2jZSh8fsT1q0rXXRBMAQlzFKnS7IycW
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: ${PORT:10000}
+  address: 0.0.0.0
+
+eureka:
+  client:
+    enabled: ${EUREKA_CLIENT_ENABLED:false}
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+    fetch-registry: false
+    register-with-eureka: false
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+
+user:
+  password:
+    bcrypt-strength: 10
+  validation:
+    username-min-length: 3
+    username-max-length: 50
+    password-min-length: 8
+
+logging:
+  level:
+    com.northstars.user: INFO
+    org.springframework.security: WARN

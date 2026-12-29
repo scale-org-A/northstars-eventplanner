@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: event-catalog-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/northstars}
+      auto-index-creation: true
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+
+# Event catalog specific configurations
+event:
+  pagination:
+    default-page-size: 20
+    max-page-size: 100
+  cache:
+    ttl-minutes: 5
+
+logging:
+  level:
+    com.northstars.event: DEBUG
+    org.springframework.data.mongodb: DEBUG
+
+jwt:
+  # User Service ile uyumlu hale getirildi.
+  # Eğer ortam değişkeni (JWT_SECRET) yoksa default değeri kullanır.
+  secret: ${JWT_SECRET:northstars-event-planner-secret-key-change-in-production}

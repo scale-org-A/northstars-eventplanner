@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: northstars-gateway
+    env: java
+    plan: free
+    buildCommand: ./mvnw -pl gateway -am clean package -DskipTests
+    startCommand: java -jar gateway/target/*.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        fromService:
+          name: northstars-eureka
+          type: web
+          property: url

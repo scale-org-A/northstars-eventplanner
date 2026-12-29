@@ -1,0 +1,86 @@
+# ============================================================
+# Payment Service Configuration
+# Handles payment processing with async callback to booking service
+# ============================================================
+
+spring:
+  application:
+    name: payment-service
+
+  # PostgreSQL Database Configuration
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:paymentdb}
+    username: ${DB_USER:user}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    show-sql: ${SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+
+  # OpenFeign Configuration (for async callback to booking service)
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 5000
+            readTimeout: 5000
+            loggerLevel: basic
+          booking-service:
+            url: ${BOOKING_SERVICE_URL:}
+            connectTimeout: 5000
+            readTimeout: 10000
+
+# Server Configuration
+server:
+  port: ${PORT:0}
+  address: ${SERVER_ADDRESS:0.0.0.0}
+
+# Payment Service Specific Configurations
+payment:
+  provider:
+    type: ${PAYMENT_PROVIDER_TYPE:stub}
+    callback-retry-max-attempts: ${CALLBACK_RETRY_ATTEMPTS:3}
+    callback-retry-delay-ms: ${CALLBACK_RETRY_DELAY:1000}
+    api-key: ${PAYMENT_PROVIDER_API_KEY:}
+    api-url: ${PAYMENT_PROVIDER_API_URL:}
+  webhook:
+    base-url: ${WEBHOOK_BASE_URL:http://localhost:8080}
+  default-currency: ${DEFAULT_CURRENCY:TRY}
+  supported-currencies: TRY,USD,EUR
+  validation:
+    min-amount: 0.01
+    max-amount: 1000000
+  transaction:
+    timeout-seconds: 30
+    idempotency-enabled: true
+
+# Service-specific logging
+logging:
+  level:
+    com.northstars.payment: DEBUG
+    org.springframework.cloud.openfeign: DEBUG
+    org.hibernate.SQL: ${SQL_LOG_LEVEL:INFO}
+
+# Service Info
+info:
+  service:
+    name: Payment Service
+    description: Payment processing service with async webhook callbacks
+    version: 0.1.0-SNAPSHOT

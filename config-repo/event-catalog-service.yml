@@ -1,0 +1,64 @@
+# ============================================================
+# Event Catalog Service Configuration
+# Manages event catalog, search, and capacity tracking
+# ============================================================
+
+spring:
+  application:
+    name: event-catalog-service
+
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/northstars}
+      auto-index-creation: true
+      uuid-representation: standard
+
+# Server Configuration
+server:
+  port: ${PORT:8082}
+  address: ${SERVER_ADDRESS:0.0.0.0}
+
+# Event Catalog Specific Configurations
+event:
+  pagination:
+    default-page-size: ${DEFAULT_PAGE_SIZE:20}
+    max-page-size: ${MAX_PAGE_SIZE:100}
+  cache:
+    ttl-minutes: ${CACHE_TTL_MINUTES:5}
+    max-entries: 1000
+  search:
+    max-results: 500
+    fuzzy-search-enabled: true
+  capacity:
+    default-capacity: 100
+    max-capacity: 10000
+    min-capacity: 1
+  validation:
+    title-min-length: 3
+    title-max-length: 200
+    description-max-length: 2000
+    location-max-length: 200
+
+# OpenFeign Configuration (for inter-service communication)
+spring.cloud.openfeign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: basic
+
+# Service-specific logging
+logging:
+  level:
+    com.northstars.event: DEBUG
+    org.springframework.data.mongodb: INFO
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+
+# Service Info
+info:
+  service:
+    name: Event Catalog Service
+    description: Event management and catalog service
+    version: 0.1.0-SNAPSHOT

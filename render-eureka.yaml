@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: northstars-eureka
+    env: java
+    plan: free
+    buildCommand: ./mvnw -pl eureka-server -am clean package -DskipTests
+    startCommand: java -jar eureka-server/target/*.jar

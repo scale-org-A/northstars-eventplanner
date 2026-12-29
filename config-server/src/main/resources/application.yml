@@ -1,0 +1,93 @@
+# ============================================================
+# Config Server Configuration
+# Centralized configuration management for all microservices
+# ============================================================
+
+server:
+  port: ${PORT:8888}
+  address: ${SERVER_ADDRESS:0.0.0.0}
+
+spring:
+  application:
+    name: config-server
+
+  cloud:
+    config:
+      server:
+        # Native profile: read configs from local filesystem
+        native:
+          search-locations: ${CONFIG_SEARCH_LOCATIONS:file:../config-repo,classpath:/config}
+          add-label-locations: false
+          default-label: main
+
+        # Git profile (alternative): read configs from Git repository
+        git:
+          uri: ${CONFIG_GIT_URI:https://github.com/northstars/config-repo.git}
+          default-label: ${CONFIG_GIT_BRANCH:main}
+          search-paths: ${CONFIG_GIT_SEARCH_PATHS:}
+          clone-on-start: true
+          timeout: 10
+          refresh-rate: 60
+          # Uncomment for private repos
+          # username: ${CONFIG_GIT_USERNAME:}
+          # password: ${CONFIG_GIT_PASSWORD:}
+
+        # Override settings (Map format required - leave empty if not used)
+        # overrides:
+          # These values override any client-side configuration
+          # Use sparingly for critical security settings
+          # Example:
+          # spring.cloud.config.allow-override: false
+
+  profiles:
+    active: ${CONFIG_PROFILE:native}
+
+# Security (optional - uncomment to enable basic auth)
+# spring:
+#   security:
+#     user:
+#       name: ${CONFIG_SERVER_USERNAME:config}
+#       password: ${CONFIG_SERVER_PASSWORD:changeme}
+
+# Eureka Client Configuration (Config Server registers with Eureka)
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:false}
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.value}
+
+# Management and Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,env,beans,configprops
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+    refresh:
+      enabled: true
+  info:
+    env:
+      enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    org.springframework.cloud.config: DEBUG
+    org.springframework.boot.context.config: INFO
+    root: INFO
+
+# Application Info
+info:
+  app:
+    name: Config Server
+    description: Centralized configuration management server
+    version: 0.1.0-SNAPSHOT
+    config-location: ${spring.cloud.config.server.native.search-locations}

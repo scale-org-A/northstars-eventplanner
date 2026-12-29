@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: northstars-config
+    env: java
+    plan: free
+    buildCommand: ./mvnw -pl config-server -am clean package -DskipTests
+    startCommand: java -jar config-server/target/*.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: native

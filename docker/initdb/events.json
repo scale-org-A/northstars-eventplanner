@@ -1,0 +1,98 @@
+[
+  {
+    "_id": "evt-001",
+    "title": "North Stars Kickoff",
+    "description": "Join us for the official launch of the NorthStars Event Planner platform! Meet the team, network with fellow developers, and enjoy refreshments.",
+    "category": "meetup",
+    "date": "2025-12-20T18:00:00Z",
+    "location": "Yeditepe University - A1 Hall",
+    "capacity": 80,
+    "price": 0,
+    "organizerId": "org-001",
+    "status": "PUBLISHED"
+  },
+  {
+    "_id": "evt-002",
+    "title": "Java & Spring Boot Workshop",
+    "description": "A hands-on workshop covering Spring Boot 3, microservices architecture, and best practices. Bring your laptop!",
+    "category": "workshop",
+    "date": "2025-12-22T14:00:00Z",
+    "location": "Yeditepe University - Lab-3",
+    "capacity": 40,
+    "price": 50,
+    "organizerId": "org-001",
+    "status": "PUBLISHED"
+  },
+  {
+    "_id": "evt-003",
+    "title": "Tech Conference 2025",
+    "description": "Annual technology conference featuring talks on AI, cloud computing, and software architecture. Includes lunch and networking sessions.",
+    "category": "conference",
+    "date": "2025-12-28T09:00:00Z",
+    "location": "Istanbul Convention Center",
+    "capacity": 200,
+    "price": 150,
+    "organizerId": "org-002",
+    "status": "PUBLISHED"
+  },
+  {
+    "_id": "evt-004",
+    "title": "New Year's Eve Concert",
+    "description": "Ring in 2026 with live music performances, DJ sets, and a spectacular fireworks display at midnight!",
+    "category": "concert",
+    "date": "2025-12-31T20:00:00Z",
+    "location": "Bosphorus Event Hall",
+    "capacity": 500,
+    "price": 250,
+    "organizerId": "org-003",
+    "status": "PUBLISHED"
+  },
+  {
+    "_id": "evt-005",
+    "title": "Docker & Kubernetes Bootcamp",
+    "description": "Intensive 2-day bootcamp on containerization and orchestration. Learn Docker, Kubernetes, and cloud deployment strategies.",
+    "category": "workshop",
+    "date": "2026-01-10T10:00:00Z",
+    "location": "Tech Hub Istanbul",
+    "capacity": 30,
+    "price": 200,
+    "organizerId": "org-001",
+    "status": "PUBLISHED"
+  },
+  {
+    "_id": "evt-006",
+    "title": "Frontend Developers Meetup",
+    "description": "Monthly meetup for frontend developers. This month: React 19 features and the future of web development.",
+    "category": "meetup",
+    "date": "2026-01-15T19:00:00Z",
+    "location": "Codebase Cafe",
+    "capacity": 50,
+    "price": 0,
+    "organizerId": "org-004",
+    "status": "PUBLISHED"
+  },
+  {
+    "_id": "evt-007",
+    "title": "Startup Pitch Night",
+    "description": "Watch innovative startups pitch their ideas to investors. Great networking opportunity for entrepreneurs and tech enthusiasts.",
+    "category": "meetup",
+    "date": "2026-01-20T18:30:00Z",
+    "location": "Entrepreneurship Center",
+    "capacity": 100,
+    "price": 25,
+    "organizerId": "org-005",
+    "status": "PUBLISHED"
+  },
+  {
+    "_id": "evt-008",
+    "title": "Cloud Architecture Summit",
+    "description": "Deep dive into cloud architecture patterns, multi-cloud strategies, and serverless computing with industry experts.",
+    "category": "conference",
+    "date": "2026-02-05T09:00:00Z",
+    "location": "Digital Conference Center",
+    "capacity": 150,
+    "price": 175,
+    "organizerId": "org-002",
+    "status": "PUBLISHED"
+  }
+]

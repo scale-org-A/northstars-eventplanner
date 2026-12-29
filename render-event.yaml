@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: northstars-event
+    env: java
+    plan: free
+    buildCommand: ./mvnw -pl services/event-catalog-service -am clean package -DskipTests
+    startCommand: java -jar services/event-catalog-service/target/*.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATA_MONGODB_URI
+        value: ${MONGODB_URI}
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        fromService:
+          name: northstars-eureka
+          type: web
+          property: url

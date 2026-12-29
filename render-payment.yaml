@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: northstars-payment
+    env: java
+    plan: free
+    buildCommand: ./mvnw -pl services/payment-service -am clean package -DskipTests
+    startCommand: java -jar services/payment-service/target/*.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATASOURCE_URL
+        value: ${DATABASE_URL}?currentSchema=paymentdb
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        fromService:
+          name: northstars-eureka
+          type: web
+          property: url
